@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bay AI Builders, Inc. — General Contractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E44;
+    --navy-light: #243D56;
+    --gold: #C49A3C;
+    --gold-light: #E0B96A;
+    --gold-pale: #F5E8CC;
+    --white: #FFFFFF;
+    --off-white: #F8F6F2;
+    --gray-light: #EAE7E0;
+    --gray-mid: #9A9590;
+    --text-dark: #1A1614;
+    --text-body: #3D3830;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-body);
+    background: var(--white);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13, 27, 42, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196, 154, 60, 0.25);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .logo-top {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--white);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 40px, rgba(196,154,60,1) 40px, rgba(196,154,60,1) 41px
+    ), repeating-linear-gradient(
+      90deg, transparent, transparent 40px, rgba(196,154,60,1) 40px, rgba(196,154,60,1) 41px
+    );
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 3rem 80px 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .eyebrow-line {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .eyebrow-text {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 15px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    padding: 15px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); background: rgba(196,154,60,0.08); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--navy-mid) 0%, #0a2133 50%, #071825 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-img-fill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect x='40' y='100' width='200' height='250' fill='none' stroke='rgba(196,154,60,0.12)' stroke-width='1.5'/%3E%3Crect x='55' y='115' width='80' height='100' fill='rgba(196,154,60,0.06)' stroke='rgba(196,154,60,0.15)' stroke-width='1'/%3E%3Crect x='150' y='115' width='75' height='100' fill='rgba(196,154,60,0.06)' stroke='rgba(196,154,60,0.15)' stroke-width='1'/%3E%3Crect x='55' y='230' width='170' height='120' fill='rgba(196,154,60,0.04)' stroke='rgba(196,154,60,0.12)' stroke-width='1'/%3E%3Cline x1='140' y1='230' x2='140' y2='350' stroke='rgba(196,154,60,0.15)' stroke-width='1'/%3E%3Cpolygon points='40,100 240,100 260,70 20,70' fill='none' stroke='rgba(196,154,60,0.18)' stroke-width='1.5'/%3E%3Crect x='260' y='150' width='100' height='200' fill='none' stroke='rgba(196,154,60,0.1)' stroke-width='1'/%3E%3C/svg%3E") center center / 70% no-repeat;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 48px;
+    left: -24px;
+    background: var(--navy);
+    border: 1px solid rgba(196,154,60,0.35);
+    padding: 16px 24px;
+    border-radius: 4px;
+    z-index: 3;
+  }
+
+  .badge-top {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .badge-bot {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ─── SECTION DEFAULTS ─── */
+  section { padding: 100px 0; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .section-eyebrow .eyebrow-line { background: var(--gold); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.18;
+    margin-bottom: 1rem;
+  }
+
+  .section-title.light { color: var(--white); }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--gray-mid);
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  .section-subtitle.light { color: rgba(255,255,255,0.6); }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--off-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-box {
+    background: var(--navy);
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .about-box-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.04);
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 700;
+  }
+
+  .about-accent {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 120px;
+    height: 120px;
+    background: var(--gold);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .about-accent-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .about-accent-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: 0.75;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .about-right p {
+    font-size: 1.02rem;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-checks {
+    margin-top: 2rem;
+    display: grid;
+    gap: 12px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+
+  .check-dot {
+    width: 20px;
+    height: 20px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .check-dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--navy); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .service-card {
+    background: var(--navy);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.35s ease;
+  }
+
+  .service-card:hover { background: var(--navy-mid); }
+  .service-card:hover::before { width: 100%; }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(196,154,60,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    font-size: 22px;
+  }
+
+  .service-pic {
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(196,154,60,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    font-size: 22px;
+    overflow: hidden;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  .service-num {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(196,154,60,0.07);
+    line-height: 1;
+  }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--white); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--gray-light);
+    z-index: 0;
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--white);
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    color: var(--gray-mid);
+    line-height: 1.7;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--off-white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold-pale);
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .testimonial-stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+  }
+
+  .star {
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--gray-light);
+    padding-top: 1rem;
+  }
+
+  .author-avatar {
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  .author-loc {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(196,154,60,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+
+  .contact-item-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 3px;
+  }
+
+  .contact-item-val {
+    color: var(--white);
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2.5rem;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 2px;
+    padding: 12px 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-group select option { background: var(--navy-mid); color: var(--white); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #07121C;
+    border-top: 1px solid rgba(196,154,60,0.15);
+    padding: 2.5rem 0;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── UTILITY ─── */
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .license-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(196,154,60,0.12);
+    border: 1px solid rgba(196,154,60,0.25);
+    border-radius: 2px;
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-top: 2rem;
+  }
+
+  .license-badge::before {
+    content: '✓';
+    font-size: 12px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about-grid,
+    .services-header,
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">B</div>
+      <div class="logo-text">
+        <span class="logo-top">Bay AI Builders</span>
+        <span class="logo-sub">General Contractor · Est. 2018</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Licensed General Contractor · Bay Area, CA</span>
+    </div>
+    <h1 class="hero-h1">
+      Building <em>Homes</em><br>
+      That Last a<br>
+      Lifetime
+    </h1>
+    <p class="hero-desc">
+      Bay AI Builders delivers expert residential construction and remodeling across the Bay Area. From full custom builds to precision renovations — crafted with integrity, delivered on time.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Request a Free Quote</a>
+      <a href="#services" class="btn-outline">View Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-fill">
+      <div class="hero-badge">
+        <img src="940_front.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;">
+        <img src="header.webp" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;">
+        <div class="badge-top">A+</div>
+        <div class="badge-bot">Licensed & Bonded</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-box">
+          <img src="remodel_kitchen.webp" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="about-accent">
+          <div class="about-accent-num">15+</div>
+          <div class="about-accent-label">Years in Business</div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="section-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text" style="color: var(--gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;">Who We Are</span>
+        </div>
+        <h2 class="section-title">Bay Area's Trusted Residential Builder</h2>
+        <div class="divider"></div>
+        <p>Bay AI Builders, Inc. is a full-service general contractor specializing in residential construction and remodeling throughout the San Francisco Bay Area. Founded on the belief that building your home should be a transparent, stress-free experience.</p>
+        <p>Our team combines deep local expertise with modern project management tools to deliver quality craftsmanship — on budget and on schedule. From initial design consultation to the final walkthrough, we're with you every step of the way.</p>
+        <div class="about-checks">
+          <div class="check-item"><div class="check-dot"></div><span>California Licensed Contractor (CSLB)</span></div>
+          <div class="check-item"><div class="check-dot"></div><span>Fully bonded and insured to protect your investment</span></div>
+          <div class="check-item"><div class="check-dot"></div><span>Local crews with deep Bay Area permitting knowledge</span></div>
+          <div class="check-item"><div class="check-dot"></div><span>Fixed-price contracts — no surprise change orders</span></div>
+        </div>
+        <div class="license-badge">CA Contractor License #1149857</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text" style="color: var(--gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;">What We Build</span>
+        </div>
+        <h2 class="section-title light">Our Residential Services</h2>
+      </div>
+      <p class="section-subtitle light">Every project is managed end-to-end by our in-house team — design, permits, construction, and final inspection.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-pic"><img src="940_building.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Custom Home Builds</div>
+        <div class="service-desc">Ground-up construction of single-family homes. We handle site prep, framing, MEP, finishes, and everything in between.</div>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-pic"><img src="940_kitchen.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Kitchen Remodeling</div>
+        <div class="service-desc">Full kitchen transformations from cabinet demolition through custom cabinetry, countertops, tile, and appliance installation.</div>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-pic"><img src="940_hall_bath.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Bathroom Renovation</div>
+        <div class="service-desc">Spa-quality bath remodels including wet room conversions, custom tile work, vanity builds, and all plumbing rough-in.</div>
+        
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-pic"><img src="940_mst_room.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Room Additions</div>
+        <div class="service-desc">Permitted additions that expand your living space — ADU conversions, bedroom additions, sunrooms, and garage conversions.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-pic"><img src="940_remodel_kitchen.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Whole-Home Remodels</div>
+        <div class="service-desc">Full interior gut-renovations. We sequence all trades efficiently to minimize disruption and deliver turnkey results.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-pic"><img src="deck.jpg" alt="Bay AI Builders team" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="service-name">Decks & Outdoor Living</div>
+        <div class="service-desc">Custom decks, pergolas, outdoor kitchens, and hardscape — designed to withstand Bay Area coastal conditions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+      <div class="section-eyebrow" style="justify-content: center;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text" style="color: var(--gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;">How It Works</span>
+        <div class="eyebrow-line"></div>
+      </div>
+      <h2 class="section-title">Our Four-Step Process</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Transparent, predictable, and built around you — from first call to final key handoff.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Free Consultation</div>
+        <div class="step-desc">We visit your property, listen to your vision, assess scope, and walk through realistic timelines and budgets.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Detailed Proposal</div>
+        <div class="step-desc">You receive a line-item bid with fixed pricing, material specs, and a project schedule — no vague estimates.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Construction</div>
+        <div class="step-desc">Our licensed crews begin work. You get weekly progress updates and direct access to your project manager.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Final Walkthrough</div>
+        <div class="step-desc">We inspect every detail together and won't consider a job done until you're fully satisfied and signed off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text" style="color: var(--gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;">Client Reviews</span>
+    </div>
+    <h2 class="section-title">What Homeowners Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Bay AI Builders transformed our outdated 1970s kitchen into something out of a magazine. They stayed exactly on budget and finished two days early. I've already referred three neighbors.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-loc">Walnut Creek, CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">We hired them for a 600 sq ft addition and an ADU conversion. The permit process in Berkeley is notoriously difficult — they handled everything seamlessly. Exceptional team.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DM</div>
+          <div>
+            <div class="author-name">David M.</div>
+            <div class="author-loc">Berkeley, CA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">From the first call to the final walkthrough, communication was flawless. The bathroom remodel exceeded every expectation. Bay AI Builders is the only contractor I'll ever use.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LT</div>
+          <div>
+            <div class="author-name">Linda T.</div>
+            <div class="author-loc">San Jose, CA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text" style="color: var(--gold); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;">Get In Touch</span>
+        </div>
+        <h2 class="section-title light">Start Your Project Today</h2>
+        <p class="section-subtitle light">Ready to build or remodel? Contact us for a free, no-obligation consultation and site visit anywhere in the Bay Area.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">☎</div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-val">(408) 396-6640</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">aklui2024@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⌖</div>
+            <div>
+              <div class="contact-item-label">Service Area</div>
+              <div class="contact-item-val">San Francisco, Marin, East Bay, Peninsula, South Bay</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">◷</div>
+            <div>
+              <div class="contact-item-label">Office Hours</div>
+              <div class="contact-item-val">Mon–Fri 7am–6pm · Sat 8am–2pm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Request a Free Estimate</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(415) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Project Type</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Custom Home Build</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom Renovation</option>
+            <option>Room Addition / ADU</option>
+            <option>Whole-Home Remodel</option>
+            <option>Deck / Outdoor Living</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Briefly describe your project, timeline, and any specific requirements…"></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Thanks! We\'ll be in touch within one business day.')">Send My Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Bay AI Builders, Inc. All rights reserved. CA Contractor License #XXXXXX</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
